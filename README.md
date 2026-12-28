@@ -1,59 +1,67 @@
-# Cart-Pole Numerical Simulation and Stability Analysis
+# Numerical Simulation and Feedback Control of an Inverted Pendulum on a Cart
 
 Final project for **Introduction to Numerical Algorithms** at BME.
 
 **Team Members:**
-* Omer Awan (FNQC14)
-* Adil Muhammad (BU9TKF)
+
+- Omer Awan (FNQC14)
+- Adil Muhammad (BU9TKF)
 
 ---
 
 ## Project Overview
-This project models and simulates an inverted pendulum on a cart (cart-pole system). Because the upright position is naturally unstable, the pendulum falls unless the cart moves to balance it.
 
-Our goal is to derive the equations of motion, solve them numerically, test how step size affects accuracy and stability, analyze local stability around equilibrium points, and examine basic stabilization.
+This project aims to simulate and stabilize an inverted pendulum mounted on a moving cart.
+
+The coupled nonlinear equations of motion are derived using Newtonian mechanics and converted into four first-order differential equations using a state-space representation.
+
+The equations are solved manually using numerical algorithms implemented in Python. A full-state feedback controller designed through pole placement is used to balance the pendulum near its upright equilibrium. VPython is used to visualize the system in 3D.
 
 ---
 
-## Methods Used
-1. **Euler Method:** A simple first-order numerical solver used as a baseline to see how step size affects accuracy and energy drift.
-2. **Runge-Kutta 4th Order (RK4):** A higher-order numerical solver used for accurate simulation of the nonlinear equations of motion.
-3. **Jacobian Linearization & Eigenvalue Analysis:** Linearizes the system around equilibrium points (hanging down and standing up) and uses eigenvalues to check local stability.
-4. **Linear Stabilization Control:** A basic feedback controller around the upright position to keep the pole balanced for small deviations.
+## Numerical Methods Used
+
+1. **Gaussian Elimination:** Calculates the linear and angular accelerations by solving the coupled equations of motion.
+2. **Euler Method:** Provides a first-order numerical solution for comparison.
+3. **Runge–Kutta 4th Order (RK4):** Provides a higher-accuracy numerical solution of the nonlinear equations.
+4. **Trapezoidal Rule:** Calculates cumulative angular error and control effort.
+5. **Least-Squares Fitting:** Determines the experimental convergence order of Euler and RK4.
+
+## Control Approach
+
+Full-state feedback with pole placement is used to stabilize the inverted pendulum. The controller calculates the required horizontal force based on the cart position, cart velocity, pendulum angle and angular velocity.
+
+Eigenvalue analysis of the linearized system is used to design the controller and investigate local stability.
 
 ---
 
 ## What We Will Test and Compare
-* **Step size and accuracy:** Running Euler and RK4 with different time steps (for example, dt = 0.1, 0.01, and 0.001 s) and comparing how fast the error shrinks.
-* **Energy behavior:** Checking whether total mechanical energy stays constant when there is no friction and no push force on the cart, or drifts due to numerical error.
-* **Linear vs. nonlinear behavior:** Comparing the linearized model against the full nonlinear simulation for small vs. larger tilt angles.
+
+- **Step-size effects:** Comparison of numerical accuracy at different time steps.
+- **Convergence:** Comparison of theoretical and experimental convergence orders.
+- **Energy conservation:** Investigation of numerical energy drift in Euler and RK4.
+- **Stability:** Comparison of controlled and uncontrolled pendulum motion.
+- **Disturbance recovery:** Evaluation of the controller's performance after an external disturbance.
+- **Computational efficiency:** Comparison of computational cost and numerical accuracy.
 
 ---
 
-## Project Structure
-INM-Final-Project_T3_P10/
-├── README.md
-├── requirements.txt
-├── main.py
-├── src/
-│   ├── physics.py
-│   ├── solvers.py
-│   ├── stability.py
-│   └── control.py
-└── visualization/
-    └── plots.py
+## Planned Project Structure
+
+- `model.py` — Nonlinear equations of motion and feedback control.
+- `numerics.py` — Numerical algorithms.
+- `experiments.py` — Numerical experiments and performance analysis.
+- `animation.py` — VPython 3D visualization.
+- `test_model.py` — Physical and numerical validation.
+- `requirements.txt` — Required Python packages.
+- `README.md` — Project documentation.
 
 ---
 
 ## How to Run
-1. Install dependencies:
-   pip install -r requirements.txt
-2. Run the main script:
-   python main.py
-
----
-
-## Task Breakdown
-* **Omer Awan (FNQC14):** Equations of motion (`src/physics.py`), linearization and eigenvalues (`src/stability.py`), and stabilization logic (`src/control.py`).
-* **Adil Muhammad (BU9TKF):** Euler and RK4 solvers (`src/solvers.py`), step-size and energy tests, and plots (`visualization/plots.py`).
-* **Together:** Connecting everything in `main.py`, checking results, and preparing the presentation.
+Install dependencies: pip install -r requirements.txt
+Run numerical experiments: python experiments.py
+Run the simulation: python animation.py
+1. Install dependencies: `pip install -r requirements.txt`
+2. Run numerical experiments: `python experiments.py`
+3. Run the simulation: `python animation.py`
